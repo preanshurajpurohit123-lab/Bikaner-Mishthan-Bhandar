@@ -15,5 +15,16 @@ export default defineConfig({
   },
   vite: {
     plugins: [mcpPlugin()],
+    // Fallback so published builds always know the backend address and public (anon) key,
+    // even if the publish pipeline doesn't inject VITE_* env vars. Both values are public.
+    define: {
+      "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(
+        process.env.VITE_SUPABASE_URL || "https://qfesywuptamiengifmwq.supabase.co",
+      ),
+      "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(
+        process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmZXN5d3VwdGFtaWVuZ2lmbXdxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3MTczNjgsImV4cCI6MjA5NzI5MzM2OH0.HjGdo-LIbk5GC1S-xKnCwrbrGqQyXIf4_yUfElKnN00",
+      ),
+    },
   },
 });
