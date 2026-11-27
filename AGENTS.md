@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- vite.config.ts defines fallback VITE_SUPABASE_URL/PUBLISHABLE_KEY (public values) because the publish pipeline once shipped builds without them, leaving the live site stuck loading.
